@@ -5,4 +5,3 @@
 - [Bots and customization](Realm-bots-and-customization)
 - [Connect friends](Realm-friends)
 - [Operations and troubleshooting](Realm-operations)
-- [Publish the wiki](Publish-the-wiki)
