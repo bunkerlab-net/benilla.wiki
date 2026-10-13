@@ -73,7 +73,7 @@ Share the hostname or private address, login port, realm name, and the agreed cl
 
 ## Set up each benilla client
 
-Each friend needs the same agreed benilla revision and their own English 1.12.1 game data, build `5875`. A compiled benilla archive must not contain game assets.
+Each friend needs the same agreed benilla revision and their own English 1.12.1 game data, build `5875`. A compiled benilla archive must not contain game assets. Start with [Get game assets and start benilla](Assets) for asset availability, version checks, and step-by-step player setup.
 
 If a build archive is available for their operating system and CPU architecture, extract it and follow its run instructions. Otherwise, install the repository's declared Rust toolchain and platform dependencies, then build from source:
 

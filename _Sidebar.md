@@ -1,4 +1,5 @@
 - [Home](Home)
+- [Game assets and player setup](Assets)
 - [Private realm overview](Private-realm)
 - [Hardware and versions](Realm-requirements)
 - [Server installation](Realm-installation)

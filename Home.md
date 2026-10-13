@@ -2,6 +2,10 @@
 
 Run a friends-only World of Warcraft 1.12.1 realm with benilla clients, CMaNGOS Classic, and Playerbots. The guide covers the server, companion and world bots, custom progression, friend connections, and recovery.
 
+## Set up your game
+
+Players can start with [Get game assets and start benilla](Assets). It explains the required 1.12.1 data, what is currently available, how to check your files, and how to launch on Windows, Linux, or macOS.
+
 ## Set up the realm
 
 1. [Read the architecture and compatibility notes](Private-realm).
