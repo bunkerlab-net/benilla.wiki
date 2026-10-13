@@ -1,0 +1,8 @@
+- [Home](Home)
+- [Private realm overview](Private-realm)
+- [Hardware and versions](Realm-requirements)
+- [Server installation](Realm-installation)
+- [Bots and customization](Realm-bots-and-customization)
+- [Connect friends](Realm-friends)
+- [Operations and troubleshooting](Realm-operations)
+- [Publish the wiki](Publish-the-wiki)
