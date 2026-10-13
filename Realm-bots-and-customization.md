@@ -82,7 +82,7 @@ Log in with your separate administrator account. Use a disposable test character
 
 Replace `ITEM_ID` with the item entry returned by the lookup and `COUNT` with the quantity. Adding an item puts an existing item in a character's inventory. It does not create a ground spawn or a new item definition. Administrator permission is required for `additem` in the inspected core. [Command definitions](https://github.com/cmangos/mangos-classic/blob/8ec338a1704e7dcb1c0213eb7ed58f9231ade40f/src/game/Chat/Chat.cpp).
 
-Use `.help levelup` before changing a character's level. A level increment and an absolute target level are different operations; follow the installed command's syntax. Keep administrator powers off during normal gameplay tests with `.gm off`, or use the regular player account.
+Use `.help levelup` before changing a character's level. A level increment and an absolute target level are different operations; follow the installed command's syntax. Use the regular player account for normal gameplay tests. `.gm off` disables GM mode but does not remove the account's administrator command permissions.
 
 ## Spawn creatures and objects
 

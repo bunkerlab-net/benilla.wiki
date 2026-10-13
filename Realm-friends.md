@@ -17,7 +17,7 @@ For friends in different homes, Tailscale is one documented option:
 
 The network administrator must adapt the access policy to the existing network. Do not paste a replacement policy that removes unrelated rules or locks out administration.
 
-This guide does not enroll devices, change router settings, or create a VPN account for you. If the network requires a relay because direct traffic is blocked, expect different latency. Test from a friend's actual network.
+If the network requires a relay because direct traffic is blocked, expect different latency. Test from a friend's actual network.
 
 Public port forwarding is an alternative, but it exposes the legacy services to the internet. If you use it, forward only TCP `3724` and `8085` to the server, restrict source addresses where practical, and keep the database and administration ports private. Carrier-grade NAT can prevent inbound forwarding. An ordinary router rule cannot fix upstream carrier-grade NAT.
 

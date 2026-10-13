@@ -85,7 +85,7 @@ On first use, the script creates `InstallFullDB.config`. Exit and restrict its p
 chmod 600 "$HOME/realm/src/classic-db/InstallFullDB.config"
 ```
 
-Keep `umask 077` in the shell when running the installer again, because it can rewrite the configuration. Edit the generated settings as the template. Set:
+Keep `umask 077` in the shell when running the installer again, because it can rewrite the configuration. Edit the generated configuration file. Set:
 
 - `CORE_PATH` to the absolute path of `~/realm/src/mangos-classic`.
 - `MYSQL_HOST` to `localhost`.
@@ -138,7 +138,7 @@ EXIT;
 
 The installer invokes the supplied administrator username rather than requiring an account literally named `root`. This privilege recipe follows its inspected create-user, grant, and database-creation statements. It has not been executed in this documentation run.
 
-Check that the import, core updates, and bot SQL complete without errors. The script knows the Classic bot SQL paths. Do not import TBC or Wrath SQL. Restrict the runtime account to this realm's databases and localhost. Keep schema-changing privileges only where the update procedure requires them.
+Check that the import, core updates, and bot SQL complete without errors. The script imports the Classic bot SQL from the module directory. Do not import TBC or Wrath SQL. Restrict the runtime account to this realm's databases and localhost. Keep schema-changing privileges only where the update procedure requires them.
 
 Protect the configuration file:
 
@@ -167,10 +167,10 @@ In `mangosd.conf`, use absolute paths and the database account you created:
 RealmID = 1
 DataDir = "/home/YOUR_USER/realm/run/data"
 LogsDir = "/home/YOUR_USER/realm/run/logs"
-LoginDatabaseInfo = "127.0.0.1;3306;realmuser;YOUR_DB_PASSWORD;classicrealmd"
-WorldDatabaseInfo = "127.0.0.1;3306;realmuser;YOUR_DB_PASSWORD;classicmangos"
-CharacterDatabaseInfo = "127.0.0.1;3306;realmuser;YOUR_DB_PASSWORD;classiccharacters"
-LogsDatabaseInfo = "127.0.0.1;3306;realmuser;YOUR_DB_PASSWORD;classiclogs"
+LoginDatabaseInfo = "localhost;3306;realmuser;YOUR_DB_PASSWORD;classicrealmd"
+WorldDatabaseInfo = "localhost;3306;realmuser;YOUR_DB_PASSWORD;classicmangos"
+CharacterDatabaseInfo = "localhost;3306;realmuser;YOUR_DB_PASSWORD;classiccharacters"
+LogsDatabaseInfo = "localhost;3306;realmuser;YOUR_DB_PASSWORD;classiclogs"
 WorldServerPort = 8085
 BindIP = "127.0.0.1"
 mmap.enabled = 1
@@ -179,12 +179,12 @@ Ra.Enable = 0
 SOAP.Enabled = 0
 ```
 
-Replace `YOUR_USER`, `realmuser`, and `YOUR_DB_PASSWORD`. The semicolons delimit connection fields. Use a database password compatible with that format.
+Replace `YOUR_USER`, `realmuser`, and `YOUR_DB_PASSWORD`. Use `localhost` for these database connections to match the runtime account's `localhost` host on Linux. Do not substitute `127.0.0.1`, which uses TCP and does not match that socket-only account. The semicolons delimit connection fields. Use a database password compatible with that format.
 
 In `realmd.conf`:
 
 ```ini
-LoginDatabaseInfo = "127.0.0.1;3306;realmuser;YOUR_DB_PASSWORD;classicrealmd"
+LoginDatabaseInfo = "localhost;3306;realmuser;YOUR_DB_PASSWORD;classicrealmd"
 RealmServerPort = 3724
 BindIP = "127.0.0.1"
 StrictVersionCheck = 0
@@ -235,6 +235,6 @@ account set gmlevel ADMIN_ACCOUNT 3
 
 Replace the uppercase placeholders. Enter commands directly into the server console, not into a shell script that stores passwords. Console commands have no leading dot. In-game commands use a leading dot. Do not give every friend administrator permissions. [CMaNGOS command registration](https://github.com/cmangos/mangos-classic/blob/8ec338a1704e7dcb1c0213eb7ed58f9231ade40f/src/game/Chat/Chat.cpp).
 
-Launch benilla on the server computer with `WOW_HOST=127.0.0.1`, or perform the first client test after configuring private network access. Create a character, enter the world, log out, and log back in. Confirm that the character persists.
+Launch benilla on the server computer with `WOW_HOST=127.0.0.1:3724`, or perform the first client test after configuring private network access. Create a character, enter the world, log out, and log back in. Confirm that the character persists.
 
 Next: [Enable bots and change game rules](Realm-bots-and-customization).

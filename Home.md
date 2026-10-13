@@ -15,10 +15,6 @@ The guide is source-checked as of October 13, 2026. The proposed deployment has 
 
 ## Build client archives
 
-A manual player-build workflow is proposed in [draft pull request 1](https://github.com/bunkerlab-net/benilla/pull/1). Its [build instructions](https://github.com/bunkerlab-net/benilla/blob/build/manual-player-artifacts/docs/BUILDS.md) describe Linux amd64 and arm64, macOS arm64, and Windows amd64 archives.
+Use the [Build player workflow](https://github.com/bunkerlab-net/benilla/actions/workflows/build.yml) to build Linux amd64 and arm64, macOS arm64, and Windows amd64 archives. Follow the [build and download instructions](https://github.com/bunkerlab-net/benilla/blob/master/docs/BUILDS.md).
 
-The pull request has not been merged, and those native builds have not been run. GitHub's manual workflow control becomes available after the workflow reaches the default branch. Until then, use the source-build instructions in [Connect friends](Realm-friends).
-
-## Publish these pages
-
-See [Publish the wiki](Publish-the-wiki) for browser and Git instructions. The page filenames are the link targets. Keep them unchanged when importing.
+Check the result for your platform before downloading an artifact. A successful build does not verify graphics, audio, login, or gameplay. If no suitable artifact is available, use the source-build instructions in [Connect friends](Realm-friends).
